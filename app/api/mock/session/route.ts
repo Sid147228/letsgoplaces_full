@@ -1,0 +1,3 @@
+import {NextResponse} from "next/server";import {mockMode} from "@/lib/config/plans";
+export async function POST(req:Request){if(!mockMode())return NextResponse.json({error:"Mock session disabled"},{status:404});const body=await req.json().catch(()=>({}));const user=typeof body.user==="string"&&/^[a-z0-9_-]{1,40}$/i.test(body.user)?body.user:"demo-user";const res=NextResponse.json({ok:true,mock:true,user});res.cookies.set("lgp_mock_user",user,{httpOnly:true,sameSite:"lax",path:"/",maxAge:60*60*24*7});return res;}
+export async function DELETE(){const res=NextResponse.json({ok:true});res.cookies.delete("lgp_mock_user");return res;}

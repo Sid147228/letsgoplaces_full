@@ -3,18 +3,18 @@ import SectionHeading from "@/components/ui/SectionHeading";
 
 const testimonials = [
   {
-    name: "Sarah Chen",
-    role: "Adventure Traveler • San Francisco",
+    name: "Sample traveller",
+    role: "Edinburgh day-tripper (sample)",
     quote: "LetsGoPlaces planned our entire Japan trip in minutes. Every detail was perfect."
   },
   {
-    name: "Marcus Rodriguez",
-    role: "Digital Nomad • Lisbon",
+    name: "Sample traveller",
+    role: "Road-tripper (sample)",
     quote: "The AI actually understands my travel style. Nothing else comes close."
   },
   {
-    name: "Emma Thompson",
-    role: "Family Vacationer • London",
+    name: "Sample family",
+    role: "London family (sample)",
     quote: "Planning family trips used to be stressful. Now it's effortless."
   }
 ];
@@ -23,8 +23,8 @@ export default function Testimonials() {
   return (
     <section className="py-24 bg-white">
       <SectionHeading
-        title="Loved by Travelers Worldwide"
-        subtitle="Join thousands who’ve discovered the joy of AI‑powered trip planning."
+        title="Sample reviews"
+        subtitle="Mock reviews for the internal build — not customer testimonials."
       />
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto px-6">

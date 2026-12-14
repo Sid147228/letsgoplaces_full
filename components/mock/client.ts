@@ -1,0 +1,1 @@
+export async function ensureMockSession(){if(process.env.NEXT_PUBLIC_MOCK_MODE==="true"){await fetch("/api/mock/session",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({user:"demo-user"})});}}

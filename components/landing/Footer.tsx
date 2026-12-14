@@ -51,9 +51,9 @@ export default function Footer() {
         <div>
           <h4 className="text-white font-semibold mb-3">Legal</h4>
           <ul className="space-y-2 text-sm">
-            <li>Privacy</li>
-            <li>Terms</li>
-            <li>Cookies</li>
+            <li><a href="/privacy">Privacy</a></li>
+            <li><a href="/terms">Terms</a></li>
+            <li><a href="/cookies">Cookies</a></li>
           </ul>
         </div>
 

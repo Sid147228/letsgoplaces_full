@@ -5,6 +5,7 @@ import Testimonials from "@/components/landing/Testimonials";
 import Pricing from "@/components/landing/Pricing";
 import CtaBanner from "@/components/landing/CtaBanner";
 import Footer from "@/components/landing/Footer";
+import EarlyAccess from "@/components/mock/EarlyAccess";
 
 export default function HomePage() {
   return (
@@ -15,6 +16,7 @@ export default function HomePage() {
       <Testimonials />
       <Pricing />
       <CtaBanner />
+      <EarlyAccess />
       <Footer />
     </>
   );

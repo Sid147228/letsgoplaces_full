@@ -27,6 +27,9 @@ model User {
 
   // App relations
   trips          Trip[]
+  subscription   Subscription?
+  usageEvents    UsageEvent[]
+  generationLogs GenerationLog[]
 
   createdAt      DateTime  @default(now())
   updatedAt      DateTime  @updatedAt
@@ -109,4 +112,49 @@ model VerificationToken {
   expires    DateTime
 
   @@unique([identifier, token])
+}
+
+model Subscription {
+  id                   String   @id @default(cuid())
+  userId               String   @unique
+  user                 User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan                 String   @default("free")
+  status               String   @default("active")
+  interval             String?
+  stripeCustomerId     String?  @unique
+  stripeSubscriptionId String?  @unique
+  currentPeriodEnd     DateTime?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+}
+model UsageEvent {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind      String
+  period    String
+  createdAt DateTime @default(now())
+  @@index([userId, period, kind])
+}
+model GenerationLog {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  provider  String
+  status    String
+  costPence Int?
+  createdAt DateTime @default(now())
+}
+model WebhookEvent {
+  id          String   @id
+  provider    String
+  type        String
+  processedAt DateTime @default(now())
+}
+model WaitlistLead {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  source    String?
+  consentAt DateTime @default(now())
+  createdAt DateTime @default(now())
 }

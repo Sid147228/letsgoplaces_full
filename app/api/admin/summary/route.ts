@@ -1,0 +1,2 @@
+import {NextResponse} from "next/server";import {getActor} from "@/lib/server/http";import {adminSummary} from "@/lib/server/repository";import {mockMode} from "@/lib/config/plans";
+export async function GET(){const actor=await getActor();if(!actor)return NextResponse.json({error:"Sign in required"},{status:401});if(!mockMode()&&actor.email!==process.env.ADMIN_EMAIL)return NextResponse.json({error:"Not allowed"},{status:403});return NextResponse.json(await adminSummary());}

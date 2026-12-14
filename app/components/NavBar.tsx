@@ -22,7 +22,7 @@ export default function NavBar() {
         <div className="hidden md:flex items-center gap-6 text-sm">
           <Link href="/plan" className="hover:text-slate-300">Plan a trip</Link>
           <Link href="/sample-trips" className="hover:text-slate-300">Sample trips</Link>
-          <Link href="/waitlist" className="hover:text-slate-300">Waitlist</Link>
+          <Link href="/waitlist" className="hover:text-slate-300">Waitlist</Link><Link href="/dashboard" className="hover:text-slate-300">Dashboard</Link><Link href="/deals" className="hover:text-slate-300">Ideas</Link>
 
           {session ? (
             <>

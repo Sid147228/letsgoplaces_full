@@ -8,6 +8,7 @@ import TripSummary from "./components/TripSummary";
 import IconOption from "./components/IconOption";
 import SectionCard from "./components/SectionCard";
 import { useRouter } from "next/navigation";
+import { ensureMockSession } from "@/components/mock/client";
 
 import {
   MapPinIcon,
@@ -93,20 +94,16 @@ export default function PlannerDesktop() {
     }, 300);
   }
 
-  function finalizeTrip(days: number) {
-    const params = new URLSearchParams({
-      destination,
-      description: notes,
-      pace,
-      days: String(days),
-      types: vibes.join(","),
-      interests: group,
-    });
-
+  async function finalizeTrip(days: number) {
+    if (!destination.trim()) { alert("Enter a destination first."); return; }
     setLoading(true);
-    setTimeout(() => {
-      router.push(`/itinerary?${params.toString()}`);
-    }, 1500);
+    try {
+      await ensureMockSession();
+      const res = await fetch("/api/itineraries/generate", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({destination,days,startDate,endDate,groupType:group,vibes,pace,budget,notes})});
+      const data = await res.json();
+      if (!res.ok) { alert(data.error || "Could not build itinerary"); if (res.status===402) router.push("/dashboard"); return; }
+      router.push(`/trip/${data.trip.id}`);
+    } finally { setLoading(false); }
   }
 
   function handleLoginContinue() {

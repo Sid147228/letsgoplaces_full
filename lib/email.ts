@@ -1,17 +1,1 @@
-export type EarlyAccessPayload = {
-  email: string;
-  source?: string;
-};
-
-/**
- * Mock email capture integration.
- * Later you can plug this into:
- * - Supabase / Postgres
- * - Mailchimp / ConvertKit
- * - Firebase
- */
-export async function saveEarlyAccessLead(
-  payload: EarlyAccessPayload
-): Promise<void> {
-  console.log("Early access lead:", payload);
-}
+import {emailProvider} from "@/lib/providers/services";export type EarlyAccessPayload={email:string;source?:string};export async function saveEarlyAccessLead(payload:EarlyAccessPayload){const {addWaitlist}=await import("@/lib/server/repository");await addWaitlist(payload.email,payload.source);return emailProvider.send({to:payload.email,subject:"LetsGoPlaces early access",html:"<p>Thanks for joining the LetsGoPlaces early-access list.</p>"});}

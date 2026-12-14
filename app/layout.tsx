@@ -4,18 +4,20 @@ import "./globals.css";
 import type { Metadata } from "next";
 
 // Correct paths based on your folder structure
-import SessionProvider from "@/app/components/SessionProvider";
+import SessionProvider from "@/components/SessionProvider";
 import NavBar from "@/app/components/NavBar";
 import { ToastProvider } from "@/app/components/ui/Toast";
 import { ModalProvider } from "@/app/context/ModalContext";
 import SignInModal from "@/app/components/SignInModal";
 
-import { AuthProvider } from "@/app/context/AuthContext"; // corrected path
 
 export const metadata: Metadata = {
   title: "LetsGoPlaces – Calm, Smart Travel Planning",
   description:
     "A calm, stylish travel companion that quietly builds beautiful itineraries for the way you travel.",
+  manifest: "/manifest.webmanifest",
+  themeColor: "#000000",
+  appleWebApp: { capable: true, title: "LetsGoPlaces" },
 };
 
 export default function RootLayout({
@@ -26,9 +28,6 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className="bg-black text-white antialiased">
-        {/* Supabase Auth Provider */}
-        <AuthProvider>
-          {/* NextAuth Session Provider */}
           <SessionProvider>
             <ToastProvider>
               <ModalProvider>
@@ -38,7 +37,7 @@ export default function RootLayout({
                   <NavBar />
 
                   {/* Page content */}
-                  <main className="flex-1">{children}</main>
+                  {(process.env.NEXT_PUBLIC_MOCK_MODE==="true")&&<div className="bg-amber-400 text-black text-center text-xs font-semibold px-4 py-2">Internal mock build — dummy AI, billing, maps, email and reviews. Not live.</div>}<main className="flex-1">{children}</main>
 
                   {/* Footer */}
                   <footer className="border-t border-white/10 bg-black/90">
@@ -46,18 +45,17 @@ export default function RootLayout({
                       <p>
                         © {new Date().getFullYear()} LetsGoPlaces. All rights reserved.
                       </p>
-                      <p>Built for travelers who prefer calm over chaos.</p>
+                      <p className="flex gap-4"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/cookies">Cookies</a><a href="/refunds">Refunds</a></p>
                     </div>
                   </footer>
 
                 </div>
 
                 {/* Global Sign-In Modal */}
-                <SignInModal />
+                <SignInModal /><script dangerouslySetInnerHTML={{__html:"if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))}"}} />
               </ModalProvider>
             </ToastProvider>
           </SessionProvider>
-        </AuthProvider>
       </body>
     </html>
   );

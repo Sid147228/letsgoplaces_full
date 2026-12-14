@@ -1,0 +1,4 @@
+export interface PlannerInput { destination:string; startDate?:string; endDate?:string; days:number; groupType?:string; vibes?:string[]; pace?:string; budget?:string; notes?:string; transport?:string; }
+export interface ItineraryStop { time:string; title:string; description:string; durationMinutes:number; estimatedCostGbp:number|null; costNote:string; placeQuery:string; }
+export interface ItineraryDay { day:number; title:string; summary:string; stops:ItineraryStop[]; practicalTips:string[]; }
+export interface GeneratedItinerary { title:string; destination:string; days:ItineraryDay[]; budgetEstimate:{transport:number;food:number;activities:number;accommodation:number;total:number;note:string}; map:{provider:string;centreQuery:string;routeQueries:string[];note:string}; disclaimer:string; provider:string; generatedAt:string; }

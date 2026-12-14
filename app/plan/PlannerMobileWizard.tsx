@@ -6,6 +6,7 @@ import GoogleLoginModal from "./components/GoogleLoginModal";
 import TripLengthModal from "./components/TripLengthModal";
 import IconOption from "./components/IconOption";
 import { useRouter } from "next/navigation";
+import { ensureMockSession } from "@/components/mock/client";
 
 import {
   MapPinIcon,
@@ -102,20 +103,16 @@ export default function PlannerMobileWizard() {
     }, 300);
   }
 
-  function finalizeTrip(days: number) {
-    const params = new URLSearchParams({
-      destination,
-      description: notes,
-      pace,
-      days: String(days),
-      types: vibes.join(","),
-      interests: group,
-    });
-
+  async function finalizeTrip(days: number) {
+    if (!destination.trim()) { alert("Enter a destination first."); return; }
     setLoading(true);
-    setTimeout(() => {
-      router.push(`/itinerary?${params.toString()}`);
-    }, 1500);
+    try {
+      await ensureMockSession();
+      const res = await fetch("/api/itineraries/generate", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({destination,days,startDate,endDate,groupType:group,vibes,pace,budget,notes})});
+      const data = await res.json();
+      if (!res.ok) { alert(data.error || "Could not build itinerary"); if (res.status===402) router.push("/dashboard"); return; }
+      router.push(`/trip/${data.trip.id}`);
+    } finally { setLoading(false); }
   }
 
   function handleLoginContinue() {
@@ -173,7 +170,7 @@ export default function PlannerMobileWizard() {
             </h1>
           </div>
           <p className="text-xs text-slate-400 mb-3">
-            You can skip this if you're not sure yet.
+            You can skip this if you’re not sure yet.
           </p>
           <div className="space-y-4">
             <div>
@@ -207,7 +204,7 @@ export default function PlannerMobileWizard() {
             </h1>
           </div>
           <p className="text-xs text-slate-400 mb-3">
-            We'll shape the mood of your trip around this.
+            We’ll shape the mood of your trip around this.
           </p>
           <div className="flex flex-wrap gap-2">
             {GROUP_OPTIONS.map((g) => (
@@ -272,10 +269,10 @@ export default function PlannerMobileWizard() {
         <div className="space-y-3">
           <div className="flex items-center gap-2">
             <BanknotesIcon className="w-5 h-5 text-white/80" />
-            <h1 className="text-xl font-semibold">What's your budget?</h1>
+            <h1 className="text-xl font-semibold">What’s your budget?</h1>
           </div>
           <p className="text-xs text-slate-400 mb-3">
-            Just a sense of how you'd like to spend.
+            Just a sense of how you’d like to spend.
           </p>
           <div className="flex flex-wrap gap-2">
             {BUDGET_OPTIONS.map((b) => (

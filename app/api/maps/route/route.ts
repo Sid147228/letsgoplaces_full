@@ -1,0 +1,1 @@
+import {NextResponse} from "next/server";import {mapsProvider} from "@/lib/providers/services";export async function POST(req:Request){const body=await req.json().catch(()=>({}));const queries=Array.isArray(body.queries)?body.queries.map(String).slice(0,20):[];return NextResponse.json(await mapsProvider.route(queries));}
